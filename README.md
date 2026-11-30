@@ -25,5 +25,3 @@ Missing paths:
 - levels/tilesets/sprites/platformer-forest.png
 - levels/tilesets/sprites/platformer-stone-ruins.png
 - runes_and_ridges/
-
-TEST
