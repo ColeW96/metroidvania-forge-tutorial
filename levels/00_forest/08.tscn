@@ -73,6 +73,7 @@ target_area_name = "F09-1"
 
 [node name="F08-3" parent="." unique_id=379562747 instance=ExtResource("4_8blvm")]
 position = Vector2(240, 320)
+target_level = "uid://cjrtpitql8pub"
 
 [node name="PlayerSpawn" parent="." unique_id=1749238370 instance=ExtResource("4_6hjtw")]
 position = Vector2(1052, 326)
