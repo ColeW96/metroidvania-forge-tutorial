@@ -3,7 +3,6 @@ class_name PlaceholderBoss extends Sprite2D
 
 signal boss_defeated
 
-const SPIKE = preload("uid://k3rxlygqvubs")
 const VOID_FIST = preload("uid://byc7a584ny4fi")
 
 
@@ -53,7 +52,6 @@ func destroy() -> void:
 
 
 func do_attack() -> void:
-	#var spike : Spike = SPIKE.instantiate()
 	var void_fist : VoidFist = VOID_FIST.instantiate()
 	var random_spawn : int = randi_range( 0, 2 )
 	var spike_spawn : Marker2D = spike_spawns[random_spawn]
