@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://stjldw1t7ovk" path="res://general/player_spawn/player_spawn.tscn" id="7_0ynp2"]
 [ext_resource type="PackedScene" uid="uid://dj5ayp15ys2v8" path="res://enemies/gargoyle_statue/gargoyle_statue.tscn" id="8_inkcy"]
 
-[node name="08Interior" type="Node2D" unique_id=1222515119]
+[node name="08I" type="Node2D" unique_id=1222515119]
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=130252713]
 z_index = 256
