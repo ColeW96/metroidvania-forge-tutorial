@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://bfb06mljgr1ec"]
+
+[ext_resource type="Script" uid="uid://bvoy8p2v1ao7i" path="res://general/scripts/hazard_area.gd" id="1_b1bv8"]
+
+[sub_resource type="Gradient" id="Gradient_b1bv8"]
+colors = PackedColorArray(0.4117647, 0, 0.8235294, 0.49019608, 0.4117647, 0, 0.8235294, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b1bv8"]
+gradient = SubResource("Gradient_b1bv8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_e31q7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1891892, 1), 0.0, 0.0, 0, 0, Vector2(0.6621622, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_b1bv8"]
+curve = SubResource("Curve_e31q7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b1bv8"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 32.0
+gravity = Vector3(0, 4, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 17.999998
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 3.1999977
+color = Color(0.63683784, 0.480083, 0.84855527, 1)
+alpha_curve = SubResource("CurveTexture_b1bv8")
+turbulence_enabled = true
+turbulence_noise_strength = 4.0
+turbulence_noise_scale = 5.5
+turbulence_noise_speed_random = 1.5
+turbulence_influence_max = 0.8
+turbulence_initial_displacement_min = 1.490116e-06
+turbulence_initial_displacement_max = 30.000002
+
+[sub_resource type="Animation" id="Animation_e31q7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HazardArea/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GPUParticles2D:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_b1bv8"]
+resource_name = "default"
+length = 4.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1, 1.2, 1.4000001, 1.5, 1.6, 1.7, 1.8000001, 1.9000001, 2, 2.1000001, 2.3000002, 2.4, 2.5, 2.6000001, 2.7, 2.8000002, 2.9, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(0.9, 0.9), Vector2(1.25, 1.25), Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(0.9, 0.9), Vector2(1.25, 1.25), Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(0.9, 0.9), Vector2(1.25, 1.25), Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(0.9, 0.9)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HazardArea/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 2.6000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GPUParticles2D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e31q7"]
+_data = {
+&"RESET": SubResource("Animation_e31q7"),
+&"default": SubResource("Animation_b1bv8")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2bse"]
+radius = 24.0
+
+[node name="CorruptedSpores" type="Node2D" unique_id=162205008]
+z_index = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1521490939]
+texture = SubResource("GradientTexture2D_b1bv8")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1508184601]
+emitting = false
+amount = 100
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.3
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_b1bv8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2003870250]
+libraries/ = SubResource("AnimationLibrary_e31q7")
+autoplay = &"default"
+
+[node name="HazardArea" type="Area2D" parent="." unique_id=1961624126]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_b1bv8")
+metadata/_custom_type_script = "uid://bvoy8p2v1ao7i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardArea" unique_id=306556713]
+shape = SubResource("CircleShape2D_g2bse")
+disabled = true
+debug_color = Color(0.6203248, 0.30859163, 0.75648403, 0)

@@ -1,6 +1,8 @@
 extends Node
 
 const BOOM = preload("uid://cf85is3e4o3kb")
+const ROOT_ATTACK = preload("uid://2lain3ck2gtg")
+const CORRUPTED_ACORN = preload("uid://cae54bncxq1n1")
 
 
 @export var hp : float = 30.0
@@ -9,6 +11,8 @@ var max_hp : float
 var follow_player : bool = false
 var player : Player
 var arm_og_position : Vector2
+
+var root_attack_markers : Array[Marker2D]
 
 @onready var boss_battle_orchestrator: BossBattleOrchestrator = $".."
 @onready var damage_area: DamageArea = $"../DamageArea"
@@ -28,6 +32,10 @@ func _ready() -> void:
 	anim_player.animation_finished.connect( _on_animation_finish )
 	
 	arm_og_position = arm_grab.global_position
+	
+	for c in $"../RootAttackMarkers".get_children():
+		if c is Marker2D:
+			root_attack_markers.append( c )
 	
 	while not player:
 		player = get_tree().get_first_node_in_group( "Player" )
@@ -54,6 +62,7 @@ func _on_animation_finish( a : String ) -> void:
 	if a == "battle_start":
 		anim_player.play("idle")
 		grab_attack()
+		spawn_root_attack()
 	elif a == "defeat":
 		exit_blocker.queue_free()
 		boss_battle_orchestrator.end_boss_battle()
@@ -70,6 +79,8 @@ func _on_damage_taken( a : AttackArea ) -> void:
 		damage_area.queue_free()
 		anim_player.play("defeat")
 		pass
+	else:
+		spawn_acorn.call_deferred()
 	
 	PlayerHud.update_boss_hp( hp, max_hp )
 	pass
@@ -97,6 +108,36 @@ func return_arm() -> void:
 
 func set_follow_player( value : bool = true ) -> void:
 	follow_player = value
+	pass
+
+
+func spawn_root_attack() -> void:
+	var root : RootAttack = ROOT_ATTACK.instantiate()
+	var target_pos : Vector2 = root_attack_markers.pick_random().global_position
+	add_child( root )
+	root.global_position = target_pos
+	
+	await get_tree().create_timer( randf_range( 1.0, 1.9 ) ).timeout
+	if attack_anim_player.is_playing():
+		await attack_anim_player.animation_finished
+	spawn_root_attack()
+	pass
+
+
+func spawn_acorn() -> void:
+	if randf() <= 0.2:
+		return
+	
+	var acorn : CorruptedAcorn = CORRUPTED_ACORN.instantiate()
+	add_child( acorn )
+	acorn.global_position = Vector2(
+			randf_range( 816, 959.0 ),
+			randf_range( 545, 585 )
+		)
+	acorn.linear_velocity = Vector2( 
+			randf_range( 0, -48.0 ),
+			randf_range( 0, -48.0 )
+		)
 	pass
 
 

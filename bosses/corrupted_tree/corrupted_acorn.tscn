@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://cae54bncxq1n1"]
+
+[ext_resource type="Texture2D" uid="uid://d2cf5qg3vf6dm" path="res://bosses/corrupted_tree/sprites/acorn_infected.png" id="1_3tjge"]
+[ext_resource type="Script" uid="uid://xkocx3yjt4y8" path="res://bosses/corrupted_tree/corrupted_acorn.gd" id="1_43pc1"]
+[ext_resource type="Script" uid="uid://dha53eb7vo0el" path="res://general/scripts/damage_area.gd" id="2_mh7w7"]
+[ext_resource type="AudioStream" uid="uid://krg2nqtxwvxe" path="res://enemies/slime/slime_hit.wav" id="4_43pc1"]
+[ext_resource type="Script" uid="uid://d12n40tst35rq" path="res://general/scripts/damage_modulate.gd" id="4_qpi6p"]
+[ext_resource type="Script" uid="uid://cawilyvlawwsm" path="res://enemies/scripts/enemy_hit_particles.gd" id="5_pb8mg"]
+[ext_resource type="Script" uid="uid://brc344c2o0cfo" path="res://00_global/visual_effects/hit_particle_settings.gd" id="6_n65ti"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g2bse"]
+bounce = 0.5
+
+[sub_resource type="Animation" id="Animation_43pc1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_mh7w7"]
+resource_name = "default"
+length = 4.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_n65ti"]
+resource_name = "destroy"
+length = 2.0
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_qpi6p"]
+resource_name = "grow"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DamageArea/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.1, 1.4, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"plant_seed"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_pb8mg"]
+resource_name = "idle"
+length = 4.0
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4000001, 1.6, 1.8000001, 2, 2.2000003, 2.4, 2.6000001, 2.8000002, 3.0000005, 3.2, 3.4, 3.6000001, 3.8000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7, 8, 5, 6, 7, 8, 5, 6, 7, 8, 5, 6, 7, 8, 5, 6, 7]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spawn_spores"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_43pc1"]
+_data = {
+&"RESET": SubResource("Animation_43pc1"),
+&"default": SubResource("Animation_mh7w7"),
+&"destroy": SubResource("Animation_n65ti"),
+&"grow": SubResource("Animation_qpi6p"),
+&"idle": SubResource("Animation_pb8mg")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2bse"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfv8w"]
+size = Vector2(20, 35)
+
+[sub_resource type="Gradient" id="Gradient_se3ac"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hqx1v"]
+gradient = SubResource("Gradient_se3ac")
+width = 3
+height = 3
+
+[sub_resource type="Resource" id="Resource_6qvi4"]
+script = ExtResource("6_n65ti")
+color = Color(0.99981505, 0.56110215, 0.5367292, 1)
+texture = SubResource("GradientTexture2D_hqx1v")
+metadata/_custom_type_script = "uid://brc344c2o0cfo"
+
+[sub_resource type="Resource" id="Resource_hqx1v"]
+script = ExtResource("6_n65ti")
+color = Color(0.58961684, 0.2895515, 1, 1)
+metadata/_custom_type_script = "uid://brc344c2o0cfo"
+
+[sub_resource type="Gradient" id="Gradient_8mmtr"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e7j5t"]
+gradient = SubResource("Gradient_8mmtr")
+width = 3
+height = 3
+
+[sub_resource type="Resource" id="Resource_pmeuc"]
+script = ExtResource("6_n65ti")
+color = Color(0.99981505, 0.56110215, 0.5367292, 1)
+texture = SubResource("GradientTexture2D_e7j5t")
+metadata/_custom_type_script = "uid://brc344c2o0cfo"
+
+[sub_resource type="Resource" id="Resource_bct1u"]
+script = ExtResource("6_n65ti")
+color = Color(0.58961684, 0.2895515, 1, 1)
+metadata/_custom_type_script = "uid://brc344c2o0cfo"
+
+[node name="CorruptedAcorn" type="RigidBody2D" unique_id=910147677]
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_g2bse")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_43pc1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=998463575]
+libraries/ = SubResource("AnimationLibrary_43pc1")
+autoplay = &"default"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1771665586]
+position = Vector2(0, -13)
+texture = ExtResource("1_3tjge")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=599984828]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_g2bse")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1246676656]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_mh7w7")
+audio = ExtResource("4_43pc1")
+metadata/_custom_type_script = "uid://dha53eb7vo0el"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=2013961105]
+position = Vector2(0, -13.5)
+shape = SubResource("RectangleShape2D_dfv8w")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="DamageModulate" type="Node" parent="." unique_id=1413352599]
+script = ExtResource("4_qpi6p")
+metadata/_custom_type_script = "uid://d12n40tst35rq"
+
+[node name="EnemyHitParticles" type="Marker2D" parent="." unique_id=918916959]
+visible = false
+position = Vector2(0, -16)
+script = ExtResource("5_pb8mg")
+hit_particles = Array[ExtResource("6_n65ti")]([SubResource("Resource_6qvi4"), SubResource("Resource_hqx1v")])
+death_particles = Array[ExtResource("6_n65ti")]([SubResource("Resource_pmeuc"), SubResource("Resource_bct1u")])
+metadata/_custom_type_script = "uid://cawilyvlawwsm"
