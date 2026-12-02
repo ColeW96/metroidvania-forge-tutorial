@@ -1221,7 +1221,6 @@ metadata/_custom_type_script = "uid://d12n40tst35rq"
 
 [node name="BossBrain" type="Node" parent="BossBattleOrchestrator" unique_id=380401976]
 script = ExtResource("13_nflnq")
-hp = 2.0
 
 [node name="TriggerArea" type="Area2D" parent="BossBattleOrchestrator" unique_id=2112698932]
 visible = false

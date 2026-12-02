@@ -85,6 +85,8 @@ func _on_damage_taken( a : AttackArea ) -> void:
 		damage_area.queue_free()
 		attack_anim_player.call_deferred( "stop" )
 		anim_player.play("defeat")
+		for c in get_children():
+			c.queue_free()
 		pass
 	else:
 		spawn_acorn.call_deferred()
