@@ -3,6 +3,7 @@ extends Node
 const BOOM = preload("uid://cf85is3e4o3kb")
 const ROOT_ATTACK = preload("uid://2lain3ck2gtg")
 const CORRUPTED_ACORN = preload("uid://cae54bncxq1n1")
+const CORRUPTED_SPORES = preload("uid://bfb06mljgr1ec")
 
 
 @export var hp : float = 30.0
@@ -13,6 +14,7 @@ var player : Player
 var arm_og_position : Vector2
 
 var root_attack_markers : Array[Marker2D]
+var spore_markers : Array[Marker2D]
 
 @onready var boss_battle_orchestrator: BossBattleOrchestrator = $".."
 @onready var damage_area: DamageArea = $"../DamageArea"
@@ -36,6 +38,10 @@ func _ready() -> void:
 	for c in $"../RootAttackMarkers".get_children():
 		if c is Marker2D:
 			root_attack_markers.append( c )
+	
+	for c in %SporeMarkers.get_children():
+		if c is Marker2D:
+			spore_markers.append( c )
 	
 	while not player:
 		player = get_tree().get_first_node_in_group( "Player" )
@@ -77,6 +83,7 @@ func _on_damage_taken( a : AttackArea ) -> void:
 	
 	if hp <= 0:
 		damage_area.queue_free()
+		attack_anim_player.call_deferred( "stop" )
 		anim_player.play("defeat")
 		pass
 	else:
@@ -112,6 +119,9 @@ func set_follow_player( value : bool = true ) -> void:
 
 
 func spawn_root_attack() -> void:
+	if hp <= 0:
+		return
+	
 	var root : RootAttack = ROOT_ATTACK.instantiate()
 	var target_pos : Vector2 = root_attack_markers.pick_random().global_position
 	add_child( root )
@@ -138,6 +148,24 @@ func spawn_acorn() -> void:
 			randf_range( 0, -48.0 ),
 			randf_range( 0, -48.0 )
 		)
+	pass
+
+
+func spore_attack() -> void:
+	var probability : float = clampf( hp / max_hp, 0.0, 0.8 )
+	for s in spore_markers:
+		if randf() >= probability:
+			spawn_spores( s, randf_range( 0.0, 2.0 ) )
+	pass
+
+
+func spawn_spores( marker : Marker2D, delay : float = 0.0 ) -> void:
+	if delay > 0.0:
+		await get_tree().create_timer( delay ).timeout
+	
+	var spore : Node2D = CORRUPTED_SPORES.instantiate()
+	add_child( spore )
+	spore.global_position = marker.global_position
 	pass
 
 
