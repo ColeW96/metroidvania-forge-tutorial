@@ -81,7 +81,7 @@ func _on_damage_taken( a : AttackArea ) -> void:
 	
 	hp -= a.damage
 	
-	if hp <= 0:
+	if hp <= 0: 
 		damage_area.queue_free()
 		attack_anim_player.call_deferred( "stop" )
 		anim_player.play("defeat")
