@@ -36,10 +36,12 @@ func set_open() -> void:
 		damage_area.process_mode = Node.PROCESS_MODE_DISABLED
 		await get_tree().create_timer( timer ).timeout
 		if player_passed_area == false:
-			damage_area.process_mode = Node.PROCESS_MODE_INHERIT
-			animation_player.play_backwards("closing")
 			is_open = false
 			deactivated.emit()
+			await door.animation_player.animation_finished
+			if damage_area:
+				damage_area.process_mode = Node.PROCESS_MODE_INHERIT
+				animation_player.play_backwards("closing")
 	else:
 		damage_area.queue_free()
 	pass
