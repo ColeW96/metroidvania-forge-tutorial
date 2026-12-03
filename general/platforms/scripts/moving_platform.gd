@@ -1,6 +1,12 @@
 @tool
 class_name MovingPlatform extends Node2D
 
+## Time it takes for a platform to wait in a position
+@export_range( 0.1, 10.0, 0.1, "or_greater", "hide_control", "suffix:s" ) var position_duration : float = 1.0
+
+## Time it takes for a platform to move to a position
+@export_range( 0.1, 10.0, 0.1, "or_greater", "hide_control", "suffix:s" ) var move_duration : float = 1.0
+
 @export_tool_button( "Add Location", "Add" )
 var add_location_button : Callable = add_location
 
@@ -15,7 +21,7 @@ func _ready() -> void:
 	
 	intialize_locations()
 	
-	await get_tree().create_timer( 1 ).timeout
+	await get_tree().create_timer( position_duration ).timeout
 	
 	if head:
 		move_to_next_location( head )
@@ -51,8 +57,8 @@ func move_to_next_location( location : LocationMarker ) -> void:
 	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
 	
 	while next:
-		t.tween_property( platform, "global_position", next.global_position, 1 )
-		t.tween_interval( 1 )
+		t.tween_property( platform, "global_position", next.global_position, move_duration )
+		t.tween_interval( position_duration )
 		
 		next = next.next
 	
@@ -68,8 +74,8 @@ func move_to_previous_location( location : LocationMarker ) -> void:
 	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
 	
 	while previous:
-		t.tween_property( platform, "global_position", previous.global_position, 1 )
-		t.tween_interval( 1 )
+		t.tween_property( platform, "global_position", previous.global_position, move_duration )
+		t.tween_interval( position_duration )
 		
 		previous = previous.previous
 	
