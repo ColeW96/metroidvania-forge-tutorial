@@ -48,6 +48,7 @@ func move_to_next_location( location : LocationMarker ) -> void:
 		return
 	
 	var t : Tween = create_tween()
+	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
 	
 	while next:
 		t.tween_property( platform, "global_position", next.global_position, 1 )
@@ -64,6 +65,7 @@ func move_to_next_location( location : LocationMarker ) -> void:
 func move_to_previous_location( location : LocationMarker ) -> void:
 	var previous : LocationMarker = location.previous
 	var t : Tween = create_tween()
+	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
 	
 	while previous:
 		t.tween_property( platform, "global_position", previous.global_position, 1 )

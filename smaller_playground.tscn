@@ -35,5 +35,5 @@ position = Vector2(0, -58)
 script = ExtResource("5_cjmus")
 
 [node name="LocationMarker3" type="Marker2D" parent="MovingPlatform" unique_id=329448265]
-position = Vector2(0, -110)
+position = Vector2(79, -58)
 script = ExtResource("5_cjmus")
