@@ -1162,7 +1162,7 @@ damage = 2.0
 metadata/_custom_type_script = "uid://bvoy8p2v1ao7i"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BossBattleOrchestrator/RootBarrier/HazardArea" unique_id=1327607582]
-position = Vector2(14.232483, -158.6419)
+position = Vector2(3.232483, -158.6419)
 shape = SubResource("RectangleShape2D_oi0od")
 disabled = true
 debug_color = Color(0.7019608, 0, 0.023529412, 0.09019608)
@@ -1290,15 +1290,3 @@ script = ExtResource("5_oljpp")
 track = ExtResource("6_3er3g")
 reverb = 3
 metadata/_custom_type_script = "uid://rwwuu7gvxywr"
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1979322824]
-position = Vector2(816, 545)
-
-[node name="Marker2D2" type="Marker2D" parent="." unique_id=328185717]
-position = Vector2(959, 545)
-
-[node name="Marker2D3" type="Marker2D" parent="." unique_id=898435040]
-position = Vector2(959, 585)
-
-[node name="Marker2D4" type="Marker2D" parent="." unique_id=1169892904]
-position = Vector2(816, 585)
