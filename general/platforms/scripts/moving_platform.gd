@@ -9,15 +9,7 @@ class_name MovingPlatform extends Node2D
 	"suffix:s"
 	) var position_duration : float = 1.0
 
-### Time it takes for a platform to move to a position
-#@export_range(
-	#0.1, 10.0, 0.1,
-	#"or_greater",
-	#"hide_control",
-	#"suffix:s"
-	#) var move_duration : float = 1.0
-
-@export var move_speed : float = 200.0
+@export var move_speed : float = 50.0
 
 @export_tool_button( "Add Location", "Add" )
 var add_location_button : Callable = add_location
@@ -67,6 +59,8 @@ func move_to_next_location( location : LocationMarker ) -> void:
 	
 	var t : Tween = create_tween()
 	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
+	t.set_ease(Tween.EASE_IN_OUT)
+	t.set_trans(Tween.TRANS_QUAD)
 	
 	var starting_pos : Vector2 = location.global_position
 	var distance : float = starting_pos.distance_to( next.global_position )
@@ -93,8 +87,11 @@ func move_to_next_location( location : LocationMarker ) -> void:
 
 func move_to_previous_location( location : LocationMarker ) -> void:
 	var previous : LocationMarker = location.previous
+	
 	var t : Tween = create_tween()
 	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
+	t.set_ease(Tween.EASE_IN_OUT)
+	t.set_trans(Tween.TRANS_QUAD)
 	
 	var starting_pos : Vector2 = location.global_position
 	var distance : float = starting_pos.distance_to( previous.global_position )

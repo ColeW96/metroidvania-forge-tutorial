@@ -25,16 +25,15 @@ metadata/_custom_type_script = "uid://drqun7tewik8i"
 position = Vector2(284, 229)
 
 [node name="MovingPlatform" parent="." unique_id=1850740994 instance=ExtResource("4_cjmus")]
-position = Vector2(88, 164)
-move_speed = 0.0
+position = Vector2(360, 194)
 
-[node name="LocationMarker" type="Marker2D" parent="MovingPlatform" unique_id=319350695]
+[node name="LocationMarker" type="Marker2D" parent="MovingPlatform" unique_id=1527348185]
 script = ExtResource("5_cjmus")
 
-[node name="LocationMarker2" type="Marker2D" parent="MovingPlatform" unique_id=1372625863]
-position = Vector2(88, 0)
+[node name="LocationMarker2" type="Marker2D" parent="MovingPlatform" unique_id=2020256802]
+position = Vector2(0, -43)
 script = ExtResource("5_cjmus")
 
-[node name="LocationMarker3" type="Marker2D" parent="MovingPlatform" unique_id=236073571]
-position = Vector2(237, 0)
+[node name="LocationMarker3" type="Marker2D" parent="MovingPlatform" unique_id=634310678]
+position = Vector2(0, -91)
 script = ExtResource("5_cjmus")
