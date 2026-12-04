@@ -54,7 +54,8 @@ folder_colors={
 "res://enemies/": "red",
 "res://general/": "blue",
 "res://levels/": "green",
-"res://player/": "purple"
+"res://player/": "purple",
+"res://title_screen/": "teal"
 }
 
 [global_group]
