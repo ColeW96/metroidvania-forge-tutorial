@@ -26,6 +26,7 @@ position = Vector2(284, 229)
 
 [node name="MovingPlatform" parent="." unique_id=1850740994 instance=ExtResource("4_cjmus")]
 position = Vector2(88, 164)
+move_speed = 0.0
 
 [node name="LocationMarker" type="Marker2D" parent="MovingPlatform" unique_id=319350695]
 script = ExtResource("5_cjmus")

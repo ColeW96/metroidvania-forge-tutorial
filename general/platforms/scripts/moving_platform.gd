@@ -2,10 +2,22 @@
 class_name MovingPlatform extends Node2D
 
 ## Time it takes for a platform to wait in a position
-@export_range( 0.1, 10.0, 0.1, "or_greater", "hide_control", "suffix:s" ) var position_duration : float = 1.0
+@export_range( 
+	0.1, 10.0, 0.1,
+	"or_greater",
+	"hide_control",
+	"suffix:s"
+	) var position_duration : float = 1.0
 
-## Time it takes for a platform to move to a position
-@export_range( 0.1, 10.0, 0.1, "or_greater", "hide_control", "suffix:s" ) var move_duration : float = 1.0
+### Time it takes for a platform to move to a position
+#@export_range(
+	#0.1, 10.0, 0.1,
+	#"or_greater",
+	#"hide_control",
+	#"suffix:s"
+	#) var move_duration : float = 1.0
+
+@export var move_speed : float = 200.0
 
 @export_tool_button( "Add Location", "Add" )
 var add_location_button : Callable = add_location
@@ -56,11 +68,22 @@ func move_to_next_location( location : LocationMarker ) -> void:
 	var t : Tween = create_tween()
 	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
 	
+	var starting_pos : Vector2 = location.global_position
+	var distance : float = starting_pos.distance_to( next.global_position )
+	var duration : float = distance / move_speed
+	
 	while next:
-		t.tween_property( platform, "global_position", next.global_position, move_duration )
+		
+		t.tween_property( platform, "global_position", next.global_position, duration )
 		t.tween_interval( position_duration )
 		
+		starting_pos = next.global_position
+		
 		next = next.next
+		
+		if next:
+			distance = starting_pos.distance_to( next.global_position )
+			duration = distance / move_speed
 	
 	await t.finished
 	
@@ -73,11 +96,22 @@ func move_to_previous_location( location : LocationMarker ) -> void:
 	var t : Tween = create_tween()
 	t.set_process_mode( Tween.TWEEN_PROCESS_PHYSICS )
 	
+	var starting_pos : Vector2 = location.global_position
+	var distance : float = starting_pos.distance_to( previous.global_position )
+	var duration : float = distance / move_speed
+	
 	while previous:
-		t.tween_property( platform, "global_position", previous.global_position, move_duration )
+		
+		t.tween_property( platform, "global_position", previous.global_position, duration )
 		t.tween_interval( position_duration )
 		
+		starting_pos = previous.global_position
+		
 		previous = previous.previous
+		
+		if previous:
+			distance = starting_pos.distance_to( previous.global_position )
+			duration = distance / move_speed
 	
 	await  t.finished
 	
