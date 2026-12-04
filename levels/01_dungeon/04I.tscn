@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cuhb5dftnv4g" path="res://general/platforms/sprites/moving_platform.png" id="10_t4bsj"]
 [ext_resource type="PackedScene" uid="uid://wdmyqu8yln5j" path="res://general/powerup/powerup.tscn" id="12_ulcwr"]
 
-[node name="04I" type="Node2D" unique_id=2097999469]
+[node name="04I" type="Node2D" unique_id=2097999469 groups=["TrialRoom"]]
 
 [node name="LevelBounds" type="Node2D" parent="." unique_id=1698756044]
 z_index = 256
@@ -74,10 +74,11 @@ script = ExtResource("9_rlocu")
 texture = ExtResource("10_t4bsj")
 color = Color(1, 0, 0, 0.3)
 
-[node name="RespawnTrigger" parent="." unique_id=1387562290 instance=ExtResource("10_rlocu")]
+[node name="RespawnTrigger" parent="." unique_id=1387562290 node_paths=PackedStringArray("trial_respawn_point") instance=ExtResource("10_rlocu")]
 position = Vector2(608, 256)
 scale = Vector2(23, 1)
 size = 23
+trial_respawn_point = NodePath("../RespawnPoint")
 
 [node name="TimerDoor2" parent="." unique_id=985187880 instance=ExtResource("6_xqrpg")]
 position = Vector2(1456, 224)
@@ -95,3 +96,6 @@ position = Vector2(0, -9)
 position = Vector2(1536, 208)
 amount = 1.0
 type = 1
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=412268136]
+position = Vector2(543, 226)

@@ -62,6 +62,7 @@ folder_colors={
 
 Player=""
 UnsafeFloor=""
+TrialRoom=""
 
 [gui]
 

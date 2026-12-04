@@ -9,6 +9,9 @@ class_name RespawnTrigger extends Node2D
 @export var edge_offset : float = 24.0
 @export var vertical_offset : float = 4.0
 
+@export_category( "Optional Nodes" )
+@export var trial_respawn_point : Marker2D
+
 @onready var area_2d: Area2D = %Area2D
 @onready var hazard_area: HazardArea = %HazardArea
 
@@ -30,6 +33,9 @@ func _on_body_entered( n : Node2D ) -> void:
 
 func respawn_player( p : Player ) -> void:
 	var respawn_pos : Vector2 = p.last_position
+	
+	if get_parent().is_in_group( "TrialRoom" ) and trial_respawn_point:
+		respawn_pos = trial_respawn_point.global_position
 	
 	if p.edge_detected:
 		respawn_pos.x -= p.last_floor_dir.x * edge_offset
