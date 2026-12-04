@@ -27,13 +27,10 @@ position = Vector2(284, 229)
 [node name="MovingPlatform" parent="." unique_id=1850740994 instance=ExtResource("4_cjmus")]
 position = Vector2(360, 194)
 
-[node name="LocationMarker" type="Marker2D" parent="MovingPlatform" unique_id=1527348185]
+[node name="Location" type="Marker2D" parent="MovingPlatform" unique_id=115363115]
+position = Vector2(-33, -58)
 script = ExtResource("5_cjmus")
 
-[node name="LocationMarker2" type="Marker2D" parent="MovingPlatform" unique_id=2020256802]
-position = Vector2(0, -43)
-script = ExtResource("5_cjmus")
-
-[node name="LocationMarker3" type="Marker2D" parent="MovingPlatform" unique_id=634310678]
-position = Vector2(0, -91)
+[node name="Location2" type="Marker2D" parent="MovingPlatform" unique_id=1785198824]
+position = Vector2(39, -90)
 script = ExtResource("5_cjmus")

@@ -118,7 +118,7 @@ func move_to_previous_location( location : LocationMarker ) -> void:
 
 func add_location() -> void:
 	var location : LocationMarker = LocationMarker.new()
-	location.name = "LocationMarker"
+	location.name = "Location"
 	
 	add_child( location, true )
 	location.owner = get_tree().edited_scene_root

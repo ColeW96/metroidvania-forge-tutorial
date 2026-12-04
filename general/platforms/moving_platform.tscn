@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://l80k8su27vc6" path="res://general/platforms/scripts/moving_platform.gd" id="1_gsfwh"]
 [ext_resource type="Texture2D" uid="uid://cuhb5dftnv4g" path="res://general/platforms/sprites/moving_platform.png" id="2_6a4vl"]
+[ext_resource type="Script" uid="uid://bpclu3w8mpx2d" path="res://general/platforms/scripts/location_marker.gd" id="3_yhahi"]
 
 [sub_resource type="Gradient" id="Gradient_275eg"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -33,3 +34,7 @@ texture = ExtResource("2_6a4vl")
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_g2bse")
 one_way_collision = true
+
+[node name="LocationMarker" type="Marker2D" parent="." unique_id=1500799195]
+script = ExtResource("3_yhahi")
+metadata/_custom_type_script = "uid://bpclu3w8mpx2d"
