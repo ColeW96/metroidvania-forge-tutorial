@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://co8i6yuob0y3t"]
 
 [ext_resource type="Script" uid="uid://cw2mnyuhitisl" path="res://general/door_and_switch/door.gd" id="1_rxqrv"]
-[ext_resource type="Texture2D" uid="uid://c50ybfp2pu0gm" path="res://general/door_and_switch/door_and_switch.png" id="2_q62bh"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s170g"]
+load_path = "res://.godot/imported/door_and_switch.png-fb8ab323b91ecd3817ff25cc97a226e9.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tuhcf"]
+resource_local_to_scene = true
 load_path = "res://.godot/imported/door_and_switch.png-fb8ab323b91ecd3817ff25cc97a226e9.ctex"
 
 [sub_resource type="Animation" id="Animation_wis3y"]
@@ -199,6 +202,7 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ifyb"]
+resource_local_to_scene = true
 radius = 15.0
 height = 127.0
 
@@ -219,7 +223,7 @@ offset_left = -16.0
 offset_top = -105.0
 offset_right = 16.0
 offset_bottom = 10.0
-texture = ExtResource("2_q62bh")
+texture = SubResource("CompressedTexture2D_tuhcf")
 region_rect = Rect2(0, 0, 32, 32)
 patch_margin_top = 15
 patch_margin_bottom = 6
