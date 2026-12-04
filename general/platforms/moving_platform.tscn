@@ -18,7 +18,7 @@ size = Vector2(62, 5)
 [node name="MovingPlatform" type="Node2D" unique_id=1136523067]
 script = ExtResource("1_gsfwh")
 
-[node name="Platform" type="AnimatableBody2D" parent="." unique_id=401510954]
+[node name="Platform" type="AnimatableBody2D" parent="." unique_id=401510954 groups=["MovingPlatform"]]
 unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 0

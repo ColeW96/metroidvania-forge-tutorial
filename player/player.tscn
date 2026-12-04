@@ -969,7 +969,7 @@ size = Vector2(49.5, 28)
 [node name="Player" type="CharacterBody2D" unique_id=2112260640 groups=["Player"]]
 z_index = 1
 collision_layer = 16
-collision_mask = 3
+collision_mask = 7
 floor_constant_speed = true
 floor_block_on_wall = false
 floor_snap_length = 3.0
@@ -1130,7 +1130,7 @@ enabled = false
 shape = SubResource("RectangleShape2D_boad6")
 target_position = Vector2(0, 6)
 max_results = 12
-collision_mask = 2
+collision_mask = 6
 
 [node name="GroundSlamShapecast" type="ShapeCast2D" parent="." unique_id=1838479520]
 unique_name_in_owner = true
