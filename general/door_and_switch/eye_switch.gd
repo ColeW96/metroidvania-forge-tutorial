@@ -70,7 +70,6 @@ func _on_damage_taken( _a : AttackArea ) -> void:
 
 
 func _on_player_entered_cancel_area( _n : Node2D ) -> void:
-	print("Player entered")
 	if door.animation_player.current_animation == "open":
 		var current_frame : float = door.animation_player.current_animation_position
 		door.animation_player.play("open")
