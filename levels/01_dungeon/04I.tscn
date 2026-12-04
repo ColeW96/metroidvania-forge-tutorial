@@ -27,7 +27,7 @@ target_level = "uid://c58clvltj7dqn"
 target_area_name = "D04-3"
 
 [node name="PlayerSpawn" parent="." unique_id=1702941666 instance=ExtResource("5_ae32r")]
-position = Vector2(61, 228)
+position = Vector2(969.28625, 125.47513)
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=914468413]
 position = Vector2(0, -1)
@@ -74,12 +74,6 @@ script = ExtResource("9_rlocu")
 texture = ExtResource("10_t4bsj")
 color = Color(1, 0, 0, 0.3)
 
-[node name="RespawnTrigger" parent="." unique_id=1387562290 node_paths=PackedStringArray("trial_respawn_point") instance=ExtResource("10_rlocu")]
-position = Vector2(608, 256)
-scale = Vector2(23, 1)
-size = 23
-trial_respawn_point = NodePath("../RespawnPoint")
-
 [node name="TimerDoor2" parent="." unique_id=985187880 instance=ExtResource("6_xqrpg")]
 position = Vector2(1456, 224)
 
@@ -97,5 +91,20 @@ position = Vector2(1536, 208)
 amount = 1.0
 type = 1
 
+[node name="RespawnTrigger" parent="." unique_id=1387562290 node_paths=PackedStringArray("trial_respawn_point") instance=ExtResource("10_rlocu")]
+position = Vector2(608, 256)
+scale = Vector2(10, 1)
+size = 10
+trial_respawn_point = NodePath("../RespawnPoint")
+
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=412268136]
 position = Vector2(543, 226)
+
+[node name="RespawnTrigger2" parent="." unique_id=62007614 node_paths=PackedStringArray("trial_respawn_point") instance=ExtResource("10_rlocu")]
+position = Vector2(1056, 256)
+scale = Vector2(9, 1)
+size = 9
+trial_respawn_point = NodePath("../RespawnPoint2")
+
+[node name="RespawnPoint2" type="Marker2D" parent="." unique_id=1467975629]
+position = Vector2(1011, 133)
