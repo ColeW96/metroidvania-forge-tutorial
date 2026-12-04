@@ -1,6 +1,8 @@
 @tool
 class_name MovingPlatform extends Node2D
 
+const MOVING_PLATFORM = preload("uid://cuhb5dftnv4g")
+
 ## Time it takes for a platform to wait in a position
 @export_range( 
 	0.1, 10.0, 0.1,
@@ -10,6 +12,9 @@ class_name MovingPlatform extends Node2D
 	) var position_duration : float = 1.0
 
 @export var move_speed : float = 50.0
+
+@export_category( "Locations" )
+@export var location_color : Color = Color.WHITE
 
 @export_tool_button( "Add Location", "Add" )
 var add_location_button : Callable = add_location
@@ -118,8 +123,12 @@ func move_to_previous_location( location : LocationMarker ) -> void:
 
 func add_location() -> void:
 	var location : LocationMarker = LocationMarker.new()
+	
+	location.texture = MOVING_PLATFORM
+	location.color = location_color
 	location.name = "Location"
 	
 	add_child( location, true )
 	location.owner = get_tree().edited_scene_root
+	
 	pass

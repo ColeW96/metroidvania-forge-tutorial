@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://drqun7tewik8i" path="res://general/scripts/level_bounds.gd" id="2_83xbm"]
 [ext_resource type="PackedScene" uid="uid://dlia1ofcte0ch" path="res://general/platforms/moving_platform.tscn" id="4_cjmus"]
 [ext_resource type="PackedScene" uid="uid://stjldw1t7ovk" path="res://general/player_spawn/player_spawn.tscn" id="4_sxnha"]
-[ext_resource type="Script" uid="uid://bpclu3w8mpx2d" path="res://general/platforms/scripts/location_marker.gd" id="5_cjmus"]
 
 [node name="SmallerPlayground" type="Node2D" unique_id=775118826]
 
@@ -26,11 +25,4 @@ position = Vector2(284, 229)
 
 [node name="MovingPlatform" parent="." unique_id=1850740994 instance=ExtResource("4_cjmus")]
 position = Vector2(360, 194)
-
-[node name="Location" type="Marker2D" parent="MovingPlatform" unique_id=115363115]
-position = Vector2(-33, -58)
-script = ExtResource("5_cjmus")
-
-[node name="Location2" type="Marker2D" parent="MovingPlatform" unique_id=1785198824]
-position = Vector2(39, -90)
-script = ExtResource("5_cjmus")
+location_color = Color(0.2309277, 1, 0, 1)
