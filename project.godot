@@ -60,7 +60,7 @@ folder_colors={
 [global_group]
 
 Player=""
-MovingPlatform=""
+UnsafeFloor=""
 
 [gui]
 

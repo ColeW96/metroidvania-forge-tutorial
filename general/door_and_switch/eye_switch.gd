@@ -4,7 +4,12 @@ signal activated
 signal deactivated
 
 @export var give_timer : bool = false
-@export var timer : float = 0.0
+@export_range(
+	1.7, 10.0, .1,
+	"or_greater",
+	"hide_control",
+	"suffix:s"
+	) var timer : float = 1.7
 
 @export_category( "Connected Nodes" )
 @export var door : Door
@@ -70,7 +75,7 @@ func _on_player_entered_cancel_area( _n : Node2D ) -> void:
 		var current_frame : float = door.animation_player.current_animation_position
 		door.animation_player.play("open")
 		door.animation_player.seek( current_frame )
-		animation_player.play("closing")
+		animation_player.play("closed")
 	cancel_area.set_deferred( "monitoring", false )
 	player_passed_area = true
 	cancel_area.body_entered.disconnect( _on_player_entered_cancel_area )

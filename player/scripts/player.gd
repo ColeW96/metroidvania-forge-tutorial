@@ -391,23 +391,45 @@ func can_grab_ledge() -> bool:
 
 
 func get_last_position() -> void:
-	if is_on_floor():
-		
-		if is_on_moving_platform():
-			return
-		
-		edge_sensor.force_raycast_update()
-		if not edge_sensor.is_colliding():
-			edge_detected = true
-		else:
-			edge_detected = false
-		#print( "Updating respawn position: ", global_position )
-		last_position = global_position
-		if velocity.x > 0:
-			last_floor_dir = Vector2.RIGHT
-		elif velocity.x < 0:
-			last_floor_dir = Vector2.LEFT
+	if not is_on_safe_floor():
+		return
+	
+	edge_sensor.force_raycast_update()
+	if not edge_sensor.is_colliding():
+		edge_detected = true
+	else:
+		edge_detected = false
+
+	last_position = global_position
+	
+	if velocity.x > 0:
+		last_floor_dir = Vector2.RIGHT
+	elif velocity.x < 0:
+		last_floor_dir = Vector2.LEFT
 	pass
+
+
+func is_on_safe_floor() -> bool:
+	if not is_on_floor():
+		return false
+	
+	var safe_floor : bool = false
+	
+	for i in range( get_slide_collision_count() ):
+		var collision : KinematicCollision2D = get_slide_collision( i )
+		var collider = collision.get_collider()
+		
+		if collision.get_normal().dot( up_direction ) < cos( floor_max_angle ):
+			continue
+		
+		if collider is Node:
+			if collider.is_in_group( "UnsafeFloor" ):
+				return false
+			
+			if collider is StaticBody2D or collider is TileMapLayer:
+				safe_floor = true
+	
+	return safe_floor
 
 
 func is_on_moving_platform() -> bool:
