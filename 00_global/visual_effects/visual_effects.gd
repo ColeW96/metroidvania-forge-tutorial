@@ -7,6 +7,19 @@ const HIT_PARTICLES = preload("uid://b4ig8f7ffjslo")
 signal camera_shook( strength : float )
 signal object_shook( strength : float )
 
+# Spawn all particles on load to prevent stutter in-game
+func _ready() -> void:
+	var init_settings : HitParticleSettings = HitParticleSettings.new()
+	hit_particles( Vector2( -100, -100 ), Vector2.LEFT, init_settings )
+	SceneManager.scene_entered.connect( _on_scene_entered )
+	pass
+
+
+func _on_scene_entered( _uid : String ) -> void:
+	for c in get_children():
+		c.queue_free()
+	pass
+
 
 # Create dust effects
 func _create_dust_effect( pos : Vector2 ) -> DustEffect:
