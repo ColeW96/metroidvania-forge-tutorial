@@ -42,6 +42,7 @@ GlobalWorldEnvironment="*uid://bwomn82kx0rbk"
 
 window/size/viewport_width=480
 window/size/viewport_height=270
+window/size/mode=3
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="canvas_items"

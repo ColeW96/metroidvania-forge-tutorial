@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://bpclu3w8mpx2d" path="res://general/platforms/scripts/location_marker.gd" id="5_chnyq"]
 [ext_resource type="Texture2D" uid="uid://cuhb5dftnv4g" path="res://general/platforms/sprites/moving_platform.png" id="6_j1wm5"]
 [ext_resource type="PackedScene" uid="uid://bpbdxq44olmim" path="res://levels/props/test_dummy/spike_dummy.tscn" id="7_j1wm5"]
-[ext_resource type="PackedScene" uid="uid://dj5ayp15ys2v8" path="res://enemies/gargoyle_statue/gargoyle_statue.tscn" id="8_03d05"]
 
 [node name="SmallerPlayground" type="Node2D" unique_id=775118826]
 
@@ -51,7 +50,3 @@ color = Color(0.2309277, 1, 0, 0.3)
 
 [node name="SpikeDummy" parent="." unique_id=1457156033 instance=ExtResource("7_j1wm5")]
 position = Vector2(49, 101)
-
-[node name="GargoyleStatue" parent="." unique_id=488761391 instance=ExtResource("8_03d05")]
-position = Vector2(59, 229)
-invincible = false

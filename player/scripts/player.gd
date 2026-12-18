@@ -120,6 +120,8 @@ func _ready() -> void:
 	hp = max_hp
 	attack_area.damage = attack_damage
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	SceneManager.load_scene_started.connect( _on_load_scene_started )
+	SceneManager.load_scene_finished.connect( _on_load_scene_finished )
 	pass
 
 
@@ -504,3 +506,15 @@ func check_ledge_ray(
 	query.hit_from_inside = ray.hit_from_inside
 
 	return get_world_2d().direct_space_state.intersect_ray( query )
+
+
+func _on_load_scene_started() -> void:
+	set_collision_layer_value( 5, false )
+	pass
+
+
+func _on_load_scene_finished() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	set_collision_layer_value( 5, true )
+	pass
