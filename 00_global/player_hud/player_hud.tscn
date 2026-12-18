@@ -11,6 +11,13 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_26715")
 height = 16
 
+[sub_resource type="Gradient" id="Gradient_4jtec"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_26715"]
+gradient = SubResource("Gradient_4jtec")
+
 [sub_resource type="Gradient" id="Gradient_tdgrf"]
 colors = PackedColorArray(0.8627451, 0.34117648, 0.34117648, 1, 0.9073196, 0.4715608, 0.4715608, 1)
 
@@ -173,6 +180,25 @@ patch_margin_left = 27
 patch_margin_right = 7
 axis_stretch_horizontal = 1
 
+[node name="HPBarHighlight" type="TextureProgressBar" parent="Control/HPMarginContainer/NinePatchRect" unique_id=1884981437]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 6.0
+offset_right = -3.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 60.0
+rounded = true
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_hv14i")
+texture_progress = SubResource("GradientTexture2D_26715")
+
 [node name="HPBar" type="TextureProgressBar" parent="Control/HPMarginContainer/NinePatchRect" unique_id=1627792552]
 unique_name_in_owner = true
 show_behind_parent = true
@@ -189,7 +215,6 @@ grow_vertical = 2
 value = 50.0
 rounded = true
 nine_patch_stretch = true
-texture_under = SubResource("GradientTexture2D_hv14i")
 texture_progress = SubResource("GradientTexture2D_vb1bs")
 
 [node name="GameOver" type="Control" parent="Control" unique_id=984941665]

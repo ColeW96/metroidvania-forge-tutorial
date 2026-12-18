@@ -319,6 +319,11 @@ func _on_damage_taken( attacking_area : AttackArea ) -> void:
 		return
 	hp -= attacking_area.damage
 	damage_taken.emit()
+	
+	if hp <= 0:
+		VisualEffects.hit_stop( 0.1, false )
+	else:
+		VisualEffects.hit_stop()
 	pass
 
 

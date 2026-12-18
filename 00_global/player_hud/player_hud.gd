@@ -3,6 +3,7 @@ extends CanvasLayer
 
 @onready var hp_margin_container: MarginContainer = %HPMarginContainer
 @onready var hp_bar: TextureProgressBar = %HPBar
+@onready var hp_bar_highlight: TextureProgressBar = %HPBarHighlight
 
 @onready var game_over: Control = %GameOver
 @onready var load_button: Button = %LoadButton
@@ -14,6 +15,7 @@ extends CanvasLayer
 @onready var boss_name: Label = %BossName
 @onready var boss_hp_animation_player: AnimationPlayer = %BossHPAnimationPlayer
 
+var hp_tween : Tween
 var boss_hp_tween : Tween
 var in_boss_battle : bool = false
 
@@ -30,7 +32,20 @@ func _ready() -> void:
 func update_health_bar( hp : float, max_hp : float ) -> void:
 	var value : float = ( hp / max_hp ) * 100
 	hp_bar.value = value
-	hp_margin_container.size.x = max_hp + 22
+	hp_margin_container.size.x = max_hp * 3 + 22
+	tween_hp_highlight( value )
+	pass
+
+
+func tween_hp_highlight( target_value : float ) -> void:
+	if hp_tween:
+		hp_tween.kill()
+	
+	hp_tween = create_tween()
+	hp_tween.set_ease(Tween.EASE_OUT)
+	hp_tween.set_trans(Tween.TRANS_EXPO)
+	hp_tween.tween_interval( 0.5 )
+	hp_tween.tween_property( hp_bar_highlight, "value", target_value, 0.5 )
 	pass
 
 
@@ -75,11 +90,11 @@ func show_boss_hp( _n : String ) -> void:
 func update_boss_hp( hp : float, max_hp : float ) -> void:
 	var new_value : float = hp / max_hp
 	boss_hp_bar.value = new_value
-	tween_hp_highlight( new_value )
+	tween_boss_hp_highlight( new_value )
 	pass
 
 
-func tween_hp_highlight( target_value : float ) -> void:
+func tween_boss_hp_highlight( target_value : float ) -> void:
 	if boss_hp_tween:
 		boss_hp_tween.kill()
 	

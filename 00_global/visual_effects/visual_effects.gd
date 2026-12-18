@@ -64,3 +64,10 @@ func camera_shake( strength : float = 1.0 ) -> void:
 func object_shake( strength : float = 1.0 ) -> void:
 	object_shook.emit( strength )
 	pass
+
+
+func hit_stop( duration : float = 0.1, ignore_time_scale : bool = true ) -> void:
+	Engine.time_scale = 0.05
+	await get_tree().create_timer( duration, true, false, ignore_time_scale ).timeout
+	Engine.time_scale = 1.0
+	pass

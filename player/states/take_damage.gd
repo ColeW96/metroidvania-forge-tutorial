@@ -4,10 +4,13 @@ const HURT = preload("uid://d0eldpjdmfac8")
 
 @export var move_speed : float = 100.0
 @export var invulnerable_duration : float = 0.5
+@export var effect_delay : float = 0.05
+
 var time : float = 0.0
 var dir : float = 1.0
-@onready var damage_area: DamageArea = %DamageArea
+var effect_time : float = 0.0
 
+@onready var damage_area: DamageArea = %DamageArea
 
 
 # What happens when this is initialized?
@@ -20,10 +23,13 @@ func init() -> void:
 func enter() -> void:
 	damage_area.make_invulnerable( invulnerable_duration )
 	Audio.play_spatial_sound(HURT, player.global_position, false, true, 0.45)
-	VisualEffects.camera_shake()
+	VisualEffects.camera_shake(3.0)
+	
+	effect_time = 0.0
 	
 	if player.previous_state == ball:
 		time = 0.3
+		flash_ball()
 		return
 	
 	player.animation_player.play( "take_damage" )
@@ -51,6 +57,11 @@ func process( delta: float ) -> PlayerState:
 			return ball
 		else:
 			return idle
+		
+	effect_time -= delta
+	if effect_time < 0:
+		effect_time = effect_delay
+		player.sprite.ghost( Color(0.843, 0.306, 0.078), Color(0.843, 0.306, 0.078, 0.0) )
 	return null
 
 
@@ -71,4 +82,13 @@ func _on_damage_taken( attack_area : AttackArea ) -> void:
 		dir = 1.0
 	else:
 		dir = -1.0
+	pass
+
+
+func flash_ball() -> void:
+	var tween : Tween = create_tween()
+	
+	for i in range( 0, 3 ):
+		tween.tween_property( player, "modulate", Color(0.843, 0.306, 0.078), 0.05 )
+		tween.tween_property( player, "modulate", Color.WHITE, 0.05 )
 	pass
