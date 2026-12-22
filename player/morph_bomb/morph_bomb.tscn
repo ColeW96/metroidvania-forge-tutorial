@@ -157,7 +157,7 @@ autoplay = &"charge"
 [node name="AttackArea" type="Area2D" parent="." unique_id=536838746]
 unique_name_in_owner = true
 collision_layer = 0
-collision_mask = 96
+collision_mask = 608
 script = ExtResource("3_d66wd")
 metadata/_custom_type_script = "uid://vt684ogx76fc"
 
