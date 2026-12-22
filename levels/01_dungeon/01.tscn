@@ -78,12 +78,6 @@ position = Vector2(448, 112)
 [node name="ChandelierA4" parent="Props" unique_id=1414895513 instance=ExtResource("5_yb7yj")]
 position = Vector2(784, 144)
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=331775035]
-visible = false
-color = Color(0.09949124, 0.11228661, 0.12119275, 1)
-energy = 1.05
-blend_mode = 2
-
 [node name="PlayerSpawn" parent="." unique_id=462078661 instance=ExtResource("5_e8knj")]
 position = Vector2(88, 250)
 
