@@ -30,6 +30,8 @@ func start_invulnerable() -> void:
 	pass
 
 
-func end_invulnerable() -> void:
+func end_invulnerable( delay : float = 0.0 ) -> void:
+	if delay > 0.0:
+		await get_tree().create_timer( delay ).timeout
 	process_mode = Node.PROCESS_MODE_INHERIT
 	pass

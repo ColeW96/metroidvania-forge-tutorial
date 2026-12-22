@@ -2,10 +2,8 @@
 
 [ext_resource type="TileSet" uid="uid://p87hshodqhxn" path="res://levels/tilesets/forgotten_forest.tres" id="1_8du1n"]
 [ext_resource type="Script" uid="uid://drqun7tewik8i" path="res://general/scripts/level_bounds.gd" id="2_83xbm"]
-[ext_resource type="PackedScene" uid="uid://dlia1ofcte0ch" path="res://general/platforms/moving_platform.tscn" id="4_cjmus"]
 [ext_resource type="PackedScene" uid="uid://stjldw1t7ovk" path="res://general/player_spawn/player_spawn.tscn" id="4_sxnha"]
-[ext_resource type="Script" uid="uid://bpclu3w8mpx2d" path="res://general/platforms/scripts/location_marker.gd" id="5_chnyq"]
-[ext_resource type="Texture2D" uid="uid://cuhb5dftnv4g" path="res://general/platforms/sprites/moving_platform.png" id="6_j1wm5"]
+[ext_resource type="PackedScene" uid="uid://ja8lc0n3awhh" path="res://enemies/slime_2/slime_2.tscn" id="5_cjmus"]
 [ext_resource type="PackedScene" uid="uid://bpbdxq44olmim" path="res://levels/props/test_dummy/spike_dummy.tscn" id="7_j1wm5"]
 
 [node name="SmallerPlayground" type="Node2D" unique_id=775118826]
@@ -26,27 +24,8 @@ metadata/_custom_type_script = "uid://drqun7tewik8i"
 [node name="PlayerSpawn" parent="." unique_id=325813504 instance=ExtResource("4_sxnha")]
 position = Vector2(284, 229)
 
-[node name="MovingPlatform" parent="." unique_id=1850740994 instance=ExtResource("4_cjmus")]
-position = Vector2(360, 194)
-location_color = Color(0.2309277, 1, 0, 1)
-
-[node name="Location" type="Marker2D" parent="MovingPlatform" unique_id=2144442414]
-position = Vector2(0, -46)
-script = ExtResource("5_chnyq")
-texture = ExtResource("6_j1wm5")
-color = Color(0.2309277, 1, 0, 0.3)
-
-[node name="Location2" type="Marker2D" parent="MovingPlatform" unique_id=2052791698]
-position = Vector2(0, -89)
-script = ExtResource("5_chnyq")
-texture = ExtResource("6_j1wm5")
-color = Color(0.2309277, 1, 0, 0.3)
-
-[node name="Location3" type="Marker2D" parent="MovingPlatform" unique_id=1347995965]
-position = Vector2(0, -144)
-script = ExtResource("5_chnyq")
-texture = ExtResource("6_j1wm5")
-color = Color(0.2309277, 1, 0, 0.3)
-
 [node name="SpikeDummy" parent="." unique_id=1457156033 instance=ExtResource("7_j1wm5")]
-position = Vector2(49, 101)
+position = Vector2(88, 229)
+
+[node name="Slime2" parent="." unique_id=488761391 instance=ExtResource("5_cjmus")]
+position = Vector2(370, 227)

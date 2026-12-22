@@ -13,6 +13,8 @@ const SLAM_WAVE = preload("uid://odubh3tb41ag")
 @export var effect_delay : float = 0.075
 var effect_timer : float = 0.0
 
+var do_hit_vfx : bool = true
+
 @onready var damage_area: DamageArea = %DamageArea
 @onready var ground_slam_shapecast: ShapeCast2D = %GroundSlamShapecast
 @onready var ground_slam_attack_area: AttackArea = %GroundSlamAttackArea
@@ -24,22 +26,27 @@ func init() -> void:
 
 # What happens when we enter this state?
 func enter() -> void:
+	player.jump_count = 0
+	do_hit_vfx = true
 	player.animation_player.play("ground_slam")
 	player.sprite.tween_color(0.5, Color(1.4, .387, 0, 1))
 	Audio.play_spatial_sound(DASH_AUDIO, player.global_position, false, true, 0.75)
 	damage_area.start_invulnerable()
 	ground_slam_attack_area.set_active()
+	ground_slam_attack_area.damage_done.connect( _on_damage_done )
 	pass
 
 
 # What happens when we exit this state?
 func exit() -> void:
-	VisualEffects.camera_shake( 10.0 )
-	VisualEffects.land_dust( player.global_position )
-	VisualEffects.hit_dust( player.global_position )
+	VisualEffects.camera_shake( 5.0 )
+	if do_hit_vfx:
+		VisualEffects.land_dust( player.global_position )
+		VisualEffects.hit_dust( player.global_position )
 	Audio.play_spatial_sound( BOOM_AUDIO, player.global_position, false, true, 1 )
-	damage_area.end_invulnerable()
+	damage_area.end_invulnerable( 0.5 )
 	ground_slam_attack_area.set_active( false )
+	ground_slam_attack_area.damage_done.disconnect( _on_damage_done )
 	if player.upgrades["wave_emitter_01"]:
 		emit_waves()
 	pass
@@ -120,4 +127,10 @@ func emit_waves() -> void:
 	player.add_sibling(wave2)
 	wave2.global_position = player.global_position
 	wave2.ray_cast.force_raycast_update()
+	pass
+
+
+func _on_damage_done( _dir : Vector2 ) -> void:
+	do_hit_vfx = false
+	player.change_state.call_deferred( jump )
 	pass

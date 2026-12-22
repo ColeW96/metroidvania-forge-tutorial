@@ -3,6 +3,7 @@ class_name PlayerStateJump extends PlayerState
 const JUMP = preload("uid://b7y7gfqr173i5")
 
 @export var jump_velocity : float = 450.0
+@export var pogo_velocity : float = 350.0
 
 @onready var bullet_spawn: Node2D = $"../../BulletSpawn"
 
@@ -17,7 +18,8 @@ func enter() -> void:
 	if player.is_on_floor():
 		VisualEffects.jump_dust( player.global_position )
 	else:
-		VisualEffects.hit_dust( player.global_position )
+		if not player.previous_state == ground_slam:
+			VisualEffects.hit_dust( player.global_position )
 	player.bullet_spawn.position.y = -32
 	player.animation_player.play( "jump" )
 	player.animation_player.pause()
@@ -95,7 +97,10 @@ func do_jump() -> void:
 		elif player.jump_count > 1:
 			return
 	player.jump_count += 1
-	player.velocity.y = -jump_velocity
+	if player.previous_state == ground_slam:
+		player.velocity.y = -pogo_velocity
+	else:
+		player.velocity.y = -jump_velocity
 	Audio.play_spatial_sound(JUMP, player.global_position, false, true, 0.25, 2.2)
 
 
